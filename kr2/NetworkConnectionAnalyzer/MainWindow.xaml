@@ -1,0 +1,91 @@
+<Window x:Class="NetworkConnectionAnalyzer.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Network Connection Analyzer"
+        Height="760"
+        Width="1280"
+        MinHeight="700"
+        MinWidth="1100">
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="1.2*"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="2*"/>
+            <ColumnDefinition Width="3*"/>
+        </Grid.ColumnDefinitions>
+
+        <GroupBox Grid.Row="0"
+                  Grid.Column="0"
+                  Margin="0,0,12,12"
+                  Header="Network Interfaces">
+            <ListBox x:Name="InterfaceListBox"
+                     DisplayMemberPath="DisplayName"
+                     SelectionChanged="InterfaceListBox_SelectionChanged"/>
+        </GroupBox>
+
+        <GroupBox Grid.Row="0"
+                  Grid.Column="1"
+                  Margin="0,0,0,12"
+                  Header="Selected Interface Details">
+            <TextBox x:Name="InterfaceInfoTextBox"
+                     IsReadOnly="True"
+                     TextWrapping="Wrap"
+                     AcceptsReturn="True"
+                     VerticalScrollBarVisibility="Auto"/>
+        </GroupBox>
+
+        <GroupBox Grid.Row="1"
+                  Grid.ColumnSpan="2"
+                  Header="URL / URI Analysis">
+            <Grid Margin="12">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="12"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBox x:Name="UrlTextBox"
+                         Grid.Row="0"
+                         Grid.Column="0"
+                         Margin="0,0,12,0"
+                         MinHeight="34"
+                         VerticalContentAlignment="Center"/>
+
+                <Button Grid.Row="0"
+                        Grid.Column="1"
+                        Width="160"
+                        Height="34"
+                        Content="Analyze URL"
+                        Click="AnalyzeUrlButton_Click"/>
+
+                <Grid Grid.Row="2"
+                      Grid.ColumnSpan="2">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2.4*"/>
+                        <ColumnDefinition Width="12"/>
+                        <ColumnDefinition Width="1.3*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <GroupBox Header="Analysis Results">
+                        <TextBox x:Name="UrlResultTextBox"
+                                 IsReadOnly="True"
+                                 TextWrapping="Wrap"
+                                 AcceptsReturn="True"
+                                 VerticalScrollBarVisibility="Auto"/>
+                    </GroupBox>
+
+                    <GroupBox Grid.Column="2"
+                              Header="Checked URL History">
+                        <ListBox x:Name="HistoryListBox"/>
+                    </GroupBox>
+                </Grid>
+            </Grid>
+        </GroupBox>
+    </Grid>
+</Window>
